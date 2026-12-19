@@ -1,0 +1,27 @@
+# Entornos y cachés
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistema y editores
+.DS_Store
+.vscode/
+.idea/
+
+# Credenciales
+.env
+.env.*
+
+# Datos y resultados
+/data/*
+!/data/1_raw/
+/artifacts/
+
+# Material interno
+/dashboard/
+/docs/
+*.md
+!/README.md
+*.ipynb
