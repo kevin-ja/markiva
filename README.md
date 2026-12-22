@@ -39,14 +39,14 @@ Se comparan dos formas de representar a cada visitante.
 │   ├── feature_engineering_a.py   crea la tabla A: comportamiento
 │   ├── feature_engineering_b.py   crea la tabla B: comportamiento, canal y dispositivo
 │   ├── modeling.py                entrena los dos modelos y elige el número de grupos
-│   ├── mlflow_tracking/           registro de los experimentos en MLflow
-│   │   ├── config.py              servidor, experimento y nombre del modelo
-│   │   ├── resultados.py          lee y valida los resultados del modelado
-│   │   ├── registro.py            escribe los runs y el modelo en MLflow
-│   │   └── registrar.py           comando que registra todo
 │   └── pipelines/                 modelo final, listo para usar con visitantes nuevos
 │       ├── pipeline_a.py          une las transformaciones con el modelo A y lo guarda
 │       └── transformers.py        transformaciones propias que usa el pipeline
+├── mlflow_tracking/               registro de los experimentos en MLflow
+│   ├── config.py                  servidor, experimento y nombre del modelo
+│   ├── resultados.py              lee y valida los resultados del modelado
+│   ├── registro.py                escribe los runs y el modelo en MLflow
+│   └── registrar.py               comando que registra todo
 ├── data/                          datos
 │   ├── 1_raw/                     dataset original, incluido en el repositorio
 │   ├── 2_cleaned/                 datos limpios (lo genera cleaning.py)
@@ -89,7 +89,7 @@ PYTHONPATH=src python -m pipelines.pipeline_a
 
 ## 6. Registro de experimentos en MLflow
 
-Con los pasos anteriores ya ejecutados, este comando registra sus resultados sin volver a entrenar:
+Con los pasos anteriores ya ejecutados, este comando, desde la raíz del proyecto, registra sus resultados sin volver a entrenar:
 
 ```bash
 PYTHONPATH=src python -m mlflow_tracking.registrar
