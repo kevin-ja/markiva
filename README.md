@@ -2,7 +2,7 @@
 
 Una tienda online no distingue bien qué tipos de clientes visitan su web, y eso le dificulta personalizar el marketing y retenerlos.
 
-El reto es agrupar a esos visitantes (unos 10.000, con datos de Google Analytics) según cómo se comportan: por dónde llegan, qué dispositivo usan, cuánto navegan y si se van enseguida. Con esos grupos, la empresa puede decidir qué campaña le conviene a cada uno.
+El reto es agrupar a esos visitantes (unos 10.000, con datos de Google Analytics) según cómo se comportan: por dónde llegan, qué dispositivo usan, cuánto navegan y si se van enseguida. Con esos grupos, la empresa puede dirigir a cada uno la campaña que mejor encaje con su comportamiento, en lugar de enviar la misma a todos.
 
 ## 2. Traducción del problema de negocio a un problema técnico
 
