@@ -39,6 +39,11 @@ Se comparan dos formas de representar a cada visitante.
 │   ├── feature_engineering_a.py   crea la tabla A: comportamiento
 │   ├── feature_engineering_b.py   crea la tabla B: comportamiento, canal y dispositivo
 │   ├── modeling.py                entrena los dos modelos y elige el número de grupos
+│   ├── mlflow_tracking/           registro de los experimentos en MLflow
+│   │   ├── config.py              servidor, experimento y nombre del modelo
+│   │   ├── resultados.py          lee y valida los resultados del modelado
+│   │   ├── registro.py            escribe los runs y el modelo en MLflow
+│   │   └── registrar.py           comando que registra todo
 │   └── pipelines/                 modelo final, listo para usar con visitantes nuevos
 │       ├── pipeline_a.py          une las transformaciones con el modelo A y lo guarda
 │       └── transformers.py        transformaciones propias que usa el pipeline
@@ -81,3 +86,33 @@ python src/modeling.py
 # 5. Modelo elegido (A), entrenado y guardado en artifacts/
 PYTHONPATH=src python -m pipelines.pipeline_a
 ```
+
+## 6. Registro de experimentos en MLflow
+
+Con los pasos anteriores ya ejecutados, este comando registra sus resultados sin volver a entrenar:
+
+```bash
+PYTHONPATH=src python -m mlflow_tracking.registrar
+```
+
+Registra en el experimento `segmentacion-visitantes`:
+
+- **`modelo-a` y `modelo-b`:** parámetros, criterios y perfil de los grupos, con un run hijo por cada k probado.
+- **`pipeline-a`:** el modelo final, que además se guarda como una versión de `segmentador-visitantes` en el registro de modelos.
+
+Si los resultados no cambiaron, no se registran de nuevo. Con `--forzar` se registran igual.
+
+Por defecto se guarda en local, en `mlflow.db` y `mlruns/`. Para verlo:
+
+```bash
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+Para usar un servidor propio basta con definir estas variables antes de ejecutar el comando, sin cambiar el código:
+
+| Variable | Uso |
+|---|---|
+| `MLFLOW_TRACKING_URI` | Dirección del servidor |
+| `MLFLOW_TRACKING_USERNAME` y `MLFLOW_TRACKING_PASSWORD`, o `MLFLOW_TRACKING_TOKEN` | Credenciales, si el servidor las pide |
+| `MLFLOW_EXPERIMENT_NAME` | Otro nombre de experimento (opcional) |
+| `MLFLOW_MODELO_REGISTRADO` | Otro nombre de modelo (opcional) |

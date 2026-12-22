@@ -18,6 +18,8 @@ __pycache__/
 /data/*
 !/data/1_raw/
 /artifacts/
+/mlflow.db
+/mlruns/
 
 # Material interno
 /dashboard/

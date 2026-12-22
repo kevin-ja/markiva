@@ -19,6 +19,8 @@ NUMERICAS = ["frecuencia", "profundidad", "rebote"]
 CATEGORICAS = ["canal", "es_movil"]
 SEMILLA = 0
 MUESTRA_SILHOUETTE = 3000
+PARAMETROS_KMEANS = {"n_init": 10}
+PARAMETROS_KPROTOTYPES = {"init": "Cao", "n_init": 3}
 
 ESTABILIDAD_MINIMA = 0.80
 TAMANO_MINIMO = 5.0
@@ -58,7 +60,7 @@ def entrenar_kmeans(X: pd.DataFrame, k: int, semilla: int = SEMILLA) -> KMeans:
     KMeans
         Modelo entrenado.
     """
-    return KMeans(n_clusters=k, n_init=10, random_state=semilla).fit(X[NUMERICAS])
+    return KMeans(n_clusters=k, random_state=semilla, **PARAMETROS_KMEANS).fit(X[NUMERICAS])
 
 
 def predecir_kmeans(modelo: KMeans, X: pd.DataFrame) -> np.ndarray:
@@ -123,7 +125,7 @@ def entrenar_kprototypes(X: pd.DataFrame, k: int, semilla: int = SEMILLA) -> KPr
     KPrototypes
         Modelo entrenado.
     """
-    modelo = KPrototypes(n_clusters=k, init="Cao", n_init=3, random_state=semilla)
+    modelo = KPrototypes(n_clusters=k, random_state=semilla, **PARAMETROS_KPROTOTYPES)
     return modelo.fit(_matriz_mixta(X), categorical=_indices_categoricas())
 
 
